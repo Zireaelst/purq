@@ -1,0 +1,12 @@
+target/
+node_modules/
+.env*
+*.key
+.keys/
+.next/
+.vercel/
+next-env.d.ts
+.DS_Store
+*.tsbuildinfo
+AGENTS.md
+CLAUDE.md
