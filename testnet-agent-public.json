@@ -1,0 +1,33 @@
+{
+  "network": "testnet",
+  "facilitator": "https://x402.org/facilitator",
+  "steps": {
+    "allowance": "6705c4774e64429421f778f9a521deb228c1c89a3f0a99605a79c0abbba254c7",
+    "without_payment": 402,
+    "bought": {
+      "tx": "cd4073dad4969471430b81600c827d7bd1ca6cd511239436cdc20a969b2dc7b4",
+      "seconds": 8.728,
+      "data": {
+        "asset": "USDY",
+        "issuer": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+        "amount": 10000,
+        "usdc_received": 4081.4266699,
+        "lost_to_thin_market_percent": 64.54,
+        "issuer_can_freeze": true,
+        "issuer_can_claw_back": true,
+        "source": "Stellar mainnet order books and classic pools",
+        "at": "2026-12-23T10:32:44.334Z"
+      }
+    },
+    "network_fee_paid_by_sponsor_stroops": "20243",
+    "same_purchase_again": "Error(Auth, InvalidAction)",
+    "forged_agent": "Error(Auth, InvalidAction)",
+    "second_purchase": "cbce749f6de9d446b3b2d65d8f3e07d13ff5c9fb0fcafc32fba2e93ab2d10a5d",
+    "seller_received": 0.02,
+    "after_owner_stops_agent": "Error(Auth, InvalidAction)"
+  },
+  "token": "Circle test USDC",
+  "owner": "CBQZIEWAYMV3MM6SV2FV46H3NPCWQIAMGAKP7K5JKAVDG6EDCFQERZSQ",
+  "agent_wallet": "CCPBJXU57K7WWQCJAP7T6KT7BK7ORB7REHRUMF5WLVPUNLXVJAPNEVLG",
+  "seller": "CD2TAOU5MSN4BN3VLBJBBFG5MLXLQKQRKSTLULDARAZE3JWKQ67X7F7W"
+}
