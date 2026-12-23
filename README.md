@@ -73,3 +73,11 @@ Not covered, because nobody can do it on Stellar yet or it is not ours: the fee 
 token issuer's keys (an issuer that can freeze a token still can), Blend's administrators and the HTTPS connection.
 Stellar plans post-quantum classic accounts for 2027.
 
+## Real and simulated
+
+- Real: testnet contracts, Blend's testnet pool, official x402 packages, x402.org's facilitator, mainnet prices in the exit check.
+- The Blend demo uses test XLM. The USDC demo skips the vault, because Blend's testnet pool uses a different test USDC.
+- Unit tests use `MockPool`, a small stand-in for Blend, to create a dry or frozen pool on demand.
+- The website's demo runs real testnet transactions from your browser and skips the vault. Its keys live only in that tab, so a reload loses the purse. You play the agent.
+- In the demos the "owner", "agent" and "shop" are throwaway keys in one script. There is no AI model in them.
+
