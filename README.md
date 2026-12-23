@@ -59,3 +59,9 @@ npm run measure:fee
 
 The `testnet-*.json` files hold the contract IDs and transaction hashes of the last runs.
 
+## What it costs
+
+A post-quantum agent payment is about 3.9 KB. In our testnet runs its sponsor paid about 20,000 stroops (0.002 XLM), and
+the simulated fee of about 26,000 fits the official facilitator's default ceiling of 50,000. We have not measured it on mainnet, where rent is higher.
+The first time a shop's contract account receives a token, rent takes the fee over that ceiling, so the shop opens its balance once beforehand.
+
