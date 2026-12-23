@@ -65,3 +65,11 @@ A post-quantum agent payment is about 3.9 KB. In our testnet runs its sponsor pa
 the simulated fee of about 26,000 fits the official facilitator's default ceiling of 50,000. We have not measured it on mainnet, where rent is higher.
 The first time a shop's contract account receives a token, rent takes the fee over that ceiling, so the shop opens its balance once beforehand.
 
+## What "post-quantum" covers here
+
+Covered: every signature that authorizes moving money out of the vault, the agent wallet or the shop's account.
+
+Not covered, because nobody can do it on Stellar yet or it is not ours: the fee sponsor's own account, the validators, the
+token issuer's keys (an issuer that can freeze a token still can), Blend's administrators and the HTTPS connection.
+Stellar plans post-quantum classic accounts for 2027.
+
