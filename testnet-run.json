@@ -1,0 +1,18 @@
+{
+  "network": "testnet",
+  "token": "test XLM",
+  "pool": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+  "steps": {
+    "funded_100": "355f797e7392b3867b6f2f253105f97bbf82f498935db13e2d118a6e877cb6af",
+    "cash_left_idle": 0,
+    "forged_owner_refused": "Error(Auth, InvalidAction)",
+    "scheduled_with_ml_dsa": "eb94dc094cce19794dda6166ad21553eaea1020c727fa1421f8e31e38745733f",
+    "early_payment_refused": "Error(Contract, #5)",
+    "paid_by_stranger": "5f4fb5a484b9b89a73422274694228f41a3b39ccce6650468608826598a7cd03",
+    "payee_received": 25,
+    "retry_refused": "Error(Contract, #6)",
+    "next_due": "2027-01-23T10:38:24.000Z"
+  },
+  "owner": "CBGYVSV5WGJF4Z6HWGNQEPAOSBLIKAOJM55QX64IQRXLYTJ2LEJFPTL5",
+  "vault": "CA3P2O2CNOWQRAVSYO6T77FIUQUYNBZWHQMSCGTNA34MPTDGMI6O6JZ5"
+}
