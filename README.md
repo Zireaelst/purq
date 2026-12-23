@@ -6,6 +6,8 @@
 
 Built for Stellar Hacks: Full Orbit (December 2026). Testnet only, not audited.
 
+**Try it in the browser: [purq.vercel.app](https://purq.vercel.app)**. You open a test purse, pay a paid API from it and then try to break it.
+
 Stellar can check ML-DSA signatures (FIPS 204) in contracts since Protocol 30. Many agent wallets use that for the owner's
 admin key and still give the agent, the key that pays all day, a classic Ed25519 key. Purq uses ML-DSA for both, and it
 pays through **x402**, the open standard for paid APIs, so any x402 shop can be paid without changing anything.
