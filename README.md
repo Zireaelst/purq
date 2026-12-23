@@ -22,3 +22,22 @@ different: standard x402 purchases, each paid once, from an allowance that a yie
 
 It works with the **unmodified official x402 packages**, and the **public x402.org facilitator** settled its payments on testnet.
 
+## How it works
+
+```
+owner (offline) ──schedule once──▶ Vault ──daily allowance──▶ Agent wallet ──x402──▶ any paid API
+                                    │  ▲
+                                    ▼  │ earns while it waits
+                                Blend pool
+```
+
+- **The budget is the balance.** The vault refills the agent on a schedule. A hijacked agent can lose what is in its wallet, not the treasury.
+- **Named purchases.** Each signature names what it buys. Retrying the same purchase does not pay twice while the network remembers it (about a day).
+- **No key online on payday.** Anyone can trigger a due payment. It can only go to the approved recipient, in full or not at all.
+- **RWA exit check.** The demo shop sells one useful thing: what selling a tokenized treasury on Stellar would really bring at your size, from live mainnet prices.
+
+```js
+const pay = payer({ wallet, secretKey, network: 'stellar:testnet', rpcUrl })
+const res = await pay('https://api.example/report', { purchase: 'order-42' })
+```
+
