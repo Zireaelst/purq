@@ -1,0 +1,35 @@
+{
+  "network": "testnet",
+  "facilitator": "local, official @x402/stellar 2.35.0, default settings",
+  "steps": {
+    "owner_schedules_daily_allowance": "d6e9e783f2f903387e5d67d7e2fbe9f101ed11e44e49dbb46e9d1f7d7ccb89af",
+    "allowance_arrives": "3cf5a7c4c92ecc90ca9c44ee777ec1bf8858935533ebd7227eac69c439667031",
+    "without_payment": 402,
+    "bought": {
+      "tx": "1371e3ed26f3519b48659e44392690ee42a281d3857d2c29f0bc73f3706aa91a",
+      "seconds": 10.632,
+      "data": {
+        "asset": "USDY",
+        "issuer": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+        "amount": 10000,
+        "usdc_received": 4081.4266699,
+        "lost_to_thin_market_percent": 64.54,
+        "issuer_can_freeze": true,
+        "issuer_can_claw_back": true,
+        "source": "Stellar mainnet order books and classic pools",
+        "at": "2026-12-23T10:33:19.097Z"
+      }
+    },
+    "network_fee_paid_by_sponsor_stroops": "19996",
+    "same_purchase_again": "Error(Auth, InvalidAction)",
+    "forged_agent": "Error(Auth, InvalidAction)",
+    "second_purchase": "07ed7db3e9234b2a5e009d895108059978b3ee927f8ac82e685d4362a217b932",
+    "seller_received": 0.02,
+    "after_owner_stops_agent": "Error(Auth, InvalidAction)"
+  },
+  "token": "test XLM",
+  "owner": "CB7IRO3WMDNASZDN5V7WCVJZC6G6YLRFBI4XKWE5YKETUWUXIP5QTP5K",
+  "agent_wallet": "CA527Z7KA6VNYGY54R6K5CNXGHCTWGUAASGYYRTSVEUIEA7MC47XPDND",
+  "seller": "CAG7DEJXZVKV7CMYPISRMFTOZ3S4AKEB7C6BESYPYL4T5YE6XRSABD2O",
+  "vault": "CADEVAI73CWE3UEFORMJFZC7AW3JBWUMLQZ57KGWXJ6DIVVNWEXZUU3J"
+}
