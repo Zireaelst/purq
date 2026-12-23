@@ -1,3 +1,5 @@
+<p><img src="public/brand/purq-mark.svg" width="88" alt="Purq mark: a dotted purse that is also a Q"></p>
+
 # Purq
 
 **Payments for AI agents where every key that can move your money is post-quantum.**
@@ -7,6 +9,15 @@
 Built for Stellar Hacks: Full Orbit (December 2026). Testnet only, not audited.
 
 **Try it in the browser: [purq.vercel.app](https://purq.vercel.app)**. You open a test purse, pay a paid API from it and then try to break it.
+
+[![Purq home page: Pocket money for your AI agent](docs/images/home.jpg)](https://purq.vercel.app)
+
+## Who it is for
+
+Developers and small teams whose agents pay for data, inference or other APIs, and who want to fund them without handing over
+the main wallet. API sellers change nothing.
+
+## What is different
 
 Stellar can check ML-DSA signatures (FIPS 204) in contracts since Protocol 30. Many agent wallets use that for the owner's
 admin key and still give the agent, the key that pays all day, a classic Ed25519 key. Purq uses ML-DSA for both, and it
@@ -24,7 +35,19 @@ different: standard x402 purchases, each paid once, from an allowance that a yie
 
 It works with the **unmodified official x402 packages**, and the **public x402.org facilitator** settled its payments on testnet.
 
+## See it work
+
+| The agent buys an answer for $0.01 | Then you try to break it |
+|---|---|
+| ![Demo after one purchase: $0.99 left and an answer](docs/images/demo-paid.jpg) | ![Demo log: repeated order, forged key and stopped agent are refused](docs/images/demo-refused.jpg) |
+
+Both pictures are one real run on testnet from the live site.
+
+<img src="docs/images/home-mobile.jpg" width="240" alt="Purq home page on a phone">
+
 ## How it works
+
+![The four steps, the key table and what is not covered](docs/images/how.jpg)
 
 ```
 owner (offline) ──schedule once──▶ Vault ──daily allowance──▶ Agent wallet ──x402──▶ any paid API
@@ -43,21 +66,43 @@ const pay = payer({ wallet, secretKey, network: 'stellar:testnet', rpcUrl })
 const res = await pay('https://api.example/report', { purchase: 'order-42' })
 ```
 
-## Run it
+## How to run
 
-Needs Rust with the `wasm32v1-none` target and Node 22.
+The website and live demo need only Node 22. There are no environment variables and no keys to set up.
 
 ```sh
+git clone https://github.com/Zireaelst/purq && cd purq
 npm install
-npm test
-npm run dev                 # the website and live demo on localhost:3000
+npm run dev                 # open http://localhost:3000/demo
+```
 
+The contract tests and scripts also need Rust with the `wasm32v1-none` target
+(`rustup target add wasm32v1-none`) and about 2 GB of free disk space.
+
+```sh
+npm test                    # 20 contract tests
 npm run build:contracts     # needed once before the scripts below
 npm run demo:agent          # vault -> agent -> paid API, all on testnet
 npm run demo:agent:public   # same purchase with Circle's test USDC through x402.org
 npm run demo:vault
 npm run measure:fee
 ```
+
+## On-chain proof
+
+All on Stellar testnet.
+
+| What happened | Transaction |
+|---|---|
+| Owner schedules payments with ML-DSA | [`eb94dc09…`](https://stellar.expert/explorer/testnet/tx/eb94dc094cce19794dda6166ad21553eaea1020c727fa1421f8e31e38745733f) |
+| A stranger triggers the due payment, and it goes to the approved recipient | [`5f4fb5a4…`](https://stellar.expert/explorer/testnet/tx/5f4fb5a484b9b89a73422274694228f41a3b39ccce6650468608826598a7cd03) |
+| Agent buys through the public x402.org facilitator | [`cd4073da…`](https://stellar.expert/explorer/testnet/tx/cd4073dad4969471430b81600c827d7bd1ca6cd511239436cdc20a969b2dc7b4) |
+| Purchase made from the live website | [`3ca23b41…`](https://stellar.expert/explorer/testnet/tx/3ca23b413a5763f7dfbade98c6df1ff3e98da2b39b39fa8f8604153c3cc7d529) |
+| Owner stops the agent from the live website | [`01ec1d95…`](https://stellar.expert/explorer/testnet/tx/01ec1d95f997fa8ec7052fb96b39f698e8111670014f0ad013a9063a59e40de8) |
+
+Contracts: vault [`CA3P2O…6JZ5`](https://stellar.expert/explorer/testnet/contract/CA3P2O2CNOWQRAVSYO6T77FIUQUYNBZWHQMSCGTNA34MPTDGMI6O6JZ5), agent wallet [`CCPBJX…EVLG`](https://stellar.expert/explorer/testnet/contract/CCPBJXU57K7WWQCJAP7T6KT7BK7ORB7REHRUMF5WLVPUNLXVJAPNEVLG), owner account [`CBQZIE…RZSQ`](https://stellar.expert/explorer/testnet/contract/CBQZIEWAYMV3MM6SV2FV46H3NPCWQIAMGAKP7K5JKAVDG6EDCFQERZSQ), shop account [`CD2TAO…7F7W`](https://stellar.expert/explorer/testnet/contract/CD2TAOU5MSN4BN3VLBJBBFG5MLXLQKQRKSTLULDARAZE3JWKQ67X7F7W).
+
+Refused payments fail in simulation and never reach the chain, so they have no transaction.
 
 The `testnet-*.json` files hold the contract IDs and transaction hashes of the last runs.
 
@@ -96,5 +141,6 @@ Stellar plans post-quantum classic accounts for 2027.
 - `src/purse.mjs`, `src/chain.mjs`: the steps behind the browser demo
 - `app/`, `components/`: the Next.js site. `app/api/exit-check`: the paid API. [BRAND.md](BRAND.md): name, mark, colours
 - `scripts/`: testnet demos
+- `docs/`: [submission text](docs/SUBMISSION.md), [video script](docs/VIDEO.md) and screenshots
 
 MIT licensed.
