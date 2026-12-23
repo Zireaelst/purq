@@ -87,3 +87,12 @@ Stellar plans post-quantum classic accounts for 2027.
 - An agent key can be stolen like any online key. The limit per payment and the allowance bound the loss.
 - If both owner keys are lost, scheduled payments continue but nothing can be changed or withdrawn.
 
+## Layout
+
+- `contracts/vault`, `contracts/agent-wallet`, `contracts/offline-key`
+- `src/agent.mjs`: the x402 client side. `src/shop.mjs`, `src/exit-check.mjs`: the demo shop
+- `src/purse.mjs`, `src/chain.mjs`: the steps behind the browser demo
+- `app/`, `components/`: the Next.js site. `app/api/exit-check`: the paid API. [BRAND.md](BRAND.md): name, mark, colours
+- `scripts/`: testnet demos
+
+MIT licensed.
