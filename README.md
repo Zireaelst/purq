@@ -41,3 +41,21 @@ const pay = payer({ wallet, secretKey, network: 'stellar:testnet', rpcUrl })
 const res = await pay('https://api.example/report', { purchase: 'order-42' })
 ```
 
+## Run it
+
+Needs Rust with the `wasm32v1-none` target and Node 22.
+
+```sh
+npm install
+npm test
+npm run dev                 # the website and live demo on localhost:3000
+
+npm run build:contracts     # needed once before the scripts below
+npm run demo:agent          # vault -> agent -> paid API, all on testnet
+npm run demo:agent:public   # same purchase with Circle's test USDC through x402.org
+npm run demo:vault
+npm run measure:fee
+```
+
+The `testnet-*.json` files hold the contract IDs and transaction hashes of the last runs.
+
