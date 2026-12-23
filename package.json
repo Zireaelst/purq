@@ -1,0 +1,36 @@
+{
+  "name": "purq",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.0",
+    "@noble/post-quantum": "0.8.0",
+    "@stellar/stellar-sdk": "17.5.0",
+    "@x402/core": "2.35.0",
+    "@x402/express": "2.35.0",
+    "@x402/fetch": "2.35.0",
+    "@x402/next": "2.35.0",
+    "@x402/stellar": "2.35.0",
+    "express": "5.3.0",
+    "geist": "1.10.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "description": "Post-quantum payments for AI agents on Stellar",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "build:contracts": "STELLAR_CLI_VERSION=30.1.0 cargo build --release --target wasm32v1-none",
+    "test": "cargo test",
+    "demo:vault": "node scripts/testnet-demo.mjs",
+    "demo:agent": "node scripts/agent-demo.mjs",
+    "demo:agent:public": "node scripts/agent-demo.mjs --public",
+    "measure:fee": "node scripts/measure-fee.mjs"
+  }
+}
