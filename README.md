@@ -81,3 +81,9 @@ Stellar plans post-quantum classic accounts for 2027.
 - The website's demo runs real testnet transactions from your browser and skips the vault. Its keys live only in that tab, so a reload loses the purse. You play the agent.
 - In the demos the "owner", "agent" and "shop" are throwaway keys in one script. There is no AI model in them.
 
+## Limits
+
+- Money in Blend can lose value and the pool can be short of cash. Returns are not guaranteed.
+- An agent key can be stolen like any online key. The limit per payment and the allowance bound the loss.
+- If both owner keys are lost, scheduled payments continue but nothing can be changed or withdrawn.
+
