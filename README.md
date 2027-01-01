@@ -49,11 +49,23 @@ Both pictures are one real run on testnet from the live site.
 
 ![The four steps, the key table and what is not covered](docs/images/how.jpg)
 
-```
-owner (offline) ──schedule once──▶ Vault ──daily allowance──▶ Agent wallet ──x402──▶ any paid API
-                                    │  ▲
-                                    ▼  │ earns while it waits
-                                Blend pool
+```mermaid
+flowchart LR
+    owner["Owner<br>key kept offline<br>ML-DSA-65"]
+    vault["Vault contract"]
+    blend["Blend pool"]
+    wallet["Agent wallet contract<br>the purse"]
+    agent["AI agent<br>key always online<br>ML-DSA-65"]
+    api["Any x402 API"]
+    anyone["Anyone"]
+
+    owner -->|"1. approves a schedule once"| vault
+    vault <-->|"2. money earns while it waits"| blend
+    anyone -.->|"triggers the due payment"| vault
+    vault -->|"3. allowance on the due date"| wallet
+    agent -->|"4. signs one purchase"| wallet
+    wallet -->|"pays over x402"| api
+    owner -.->|"can stop it or take money back"| wallet
 ```
 
 - **The budget is the balance.** The vault refills the agent on a schedule. A hijacked agent can lose what is in its wallet, not the treasury.
@@ -61,10 +73,84 @@ owner (offline) ──schedule once──▶ Vault ──daily allowance──�
 - **No key online on payday.** Anyone can trigger a due payment. It can only go to the approved recipient, in full or not at all.
 - **RWA exit check.** The demo shop sells one useful thing: what selling a tokenized treasury on Stellar would really bring at your size, from live mainnet prices.
 
+### One purchase, step by step
+
+```mermaid
+sequenceDiagram
+    participant A as Agent
+    participant S as Shop (x402 API)
+    participant F as Facilitator (x402.org)
+    participant W as Agent wallet on Stellar
+
+    A->>S: GET /report
+    S-->>A: 402 Payment Required, with price and address
+    A->>A: Sign payment and purchase id with ML-DSA-65
+    A->>S: Same request with the signed payment
+    S->>F: Verify
+    F-->>S: Valid
+    S->>S: Prepare the answer
+    S->>F: Settle
+    F->>W: Submit the transfer and pay the network fee
+    W->>W: Check the rules below
+    W-->>F: Paid
+    F-->>S: Transaction hash
+    S-->>A: 200, the answer and the receipt
+```
+
+### What the agent wallet checks
+
+```mermaid
+flowchart TD
+    start(["Payment request"]) --> stopped{"Did the owner<br>stop the agent?"}
+    stopped -->|yes| no["Refused, no money moves"]
+    stopped -->|no| plain{"Exactly one transfer<br>of the wallet's token?"}
+    plain -->|no| no
+    plain -->|yes| limit{"Within the limit<br>per payment?"}
+    limit -->|no| no
+    limit -->|yes| sig{"Valid ML-DSA-65 signature<br>by this agent?"}
+    sig -->|no| no
+    sig -->|yes| seen{"Purchase already paid?"}
+    seen -->|yes| no
+    seen -->|no| ok(["Paid, purchase id remembered"])
+```
+
+### How the vault pays on the due date
+
+```mermaid
+flowchart TD
+    call(["Anyone calls pay(plan, number)"]) --> num{"Is this the plan's<br>next payment?"}
+    num -->|no| no["Refused, can be retried"]
+    num -->|yes| due{"Is it due?"}
+    due -->|no| no
+    due -->|yes| cash{"Enough cash in the vault?"}
+    cash -->|yes| pay(["Exact amount goes to the approved recipient"])
+    cash -->|no| pull["Withdraw the rest from Blend"]
+    pull --> got{"Did enough arrive?"}
+    got -->|yes| pay
+    got -->|no| no
+```
+
+### Use it in code
+
 ```js
 const pay = payer({ wallet, secretKey, network: 'stellar:testnet', rpcUrl })
 const res = await pay('https://api.example/report', { purchase: 'order-42' })
 ```
+
+### The contracts
+
+| Contract | Owner only | Agent only | Anyone |
+|---|---|---|---|
+| [Vault](contracts/vault/src/lib.rs) | `schedule`, `cancel`, `withdraw`, `leave_pool`, `resume` | | `fund`, `pay` when due, `prepare`, `invest`, `status`, `due` |
+| [Agent wallet](contracts/agent-wallet/src/lib.rs) | `set_agent`, `stop`, `take_back` | one payment per signature | `config`, `keep_alive` |
+| [Offline key](contracts/offline-key/src/lib.rs) | `set_keys` | | `keys` |
+
+The offline key is an account that accepts only ML-DSA-65 signatures. The owner and the shop each use one.
+
+### What it is built with
+
+Rust and the Soroban SDK 30, `@noble/post-quantum` for ML-DSA in JavaScript, the official x402 packages, Blend for yield, and
+Next.js on Vercel. Exact versions are in [package.json](package.json) and [Cargo.toml](Cargo.toml).
 
 ## How to run
 
@@ -141,6 +227,7 @@ Stellar plans post-quantum classic accounts for 2027.
 - `src/purse.mjs`, `src/chain.mjs`: the steps behind the browser demo
 - `app/`, `components/`: the Next.js site. `app/api/exit-check`: the paid API. [BRAND.md](BRAND.md): name, mark, colours
 - `scripts/`: testnet demos
-- `docs/`: [submission text](docs/SUBMISSION.md), [video script](docs/VIDEO.md) and screenshots
+- [AGENTS.md](AGENTS.md): commands, rules and known traps for coding agents and new contributors
+- `docs/`: [decisions and open questions](docs/DECISIONS.md), [submission text](docs/SUBMISSION.md), [video script](docs/VIDEO.md) and screenshots
 
 MIT licensed.
