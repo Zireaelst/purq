@@ -50,7 +50,7 @@ Both pictures are one real run on testnet from the live site.
 ![The four steps, the key table and what is not covered](docs/images/how.jpg)
 
 ```mermaid
-flowchart LR
+flowchart TD
     owner["Owner<br>key kept offline<br>ML-DSA-65"]
     vault["Vault contract"]
     blend["Blend pool"]
@@ -100,16 +100,17 @@ sequenceDiagram
 ### What the agent wallet checks
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 28, "nodeSpacing": 30}}}%%
 flowchart TD
-    start(["Payment request"]) --> stopped{"Did the owner<br>stop the agent?"}
+    start(["Payment request"]) --> stopped["Did the owner stop the agent?"]
     stopped -->|yes| no["Refused, no money moves"]
-    stopped -->|no| plain{"Exactly one transfer<br>of the wallet's token?"}
+    stopped -->|no| plain["Exactly one transfer of the wallet's token?"]
     plain -->|no| no
-    plain -->|yes| limit{"Within the limit<br>per payment?"}
+    plain -->|yes| limit["Within the limit per payment?"]
     limit -->|no| no
-    limit -->|yes| sig{"Valid ML-DSA-65 signature<br>by this agent?"}
+    limit -->|yes| sig["Valid ML-DSA-65 signature by this agent?"]
     sig -->|no| no
-    sig -->|yes| seen{"Purchase already paid?"}
+    sig -->|yes| seen["Purchase already paid?"]
     seen -->|yes| no
     seen -->|no| ok(["Paid, purchase id remembered"])
 ```
@@ -117,15 +118,16 @@ flowchart TD
 ### How the vault pays on the due date
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 28, "nodeSpacing": 30}}}%%
 flowchart TD
-    call(["Anyone calls pay(plan, number)"]) --> num{"Is this the plan's<br>next payment?"}
+    call(["Anyone calls pay(plan, number)"]) --> num["Is this the plan's next payment?"]
     num -->|no| no["Refused, can be retried"]
-    num -->|yes| due{"Is it due?"}
+    num -->|yes| due["Is it due?"]
     due -->|no| no
-    due -->|yes| cash{"Enough cash in the vault?"}
+    due -->|yes| cash["Enough cash in the vault?"]
     cash -->|yes| pay(["Exact amount goes to the approved recipient"])
     cash -->|no| pull["Withdraw the rest from Blend"]
-    pull --> got{"Did enough arrive?"}
+    pull --> got["Did enough arrive?"]
     got -->|yes| pay
     got -->|no| no
 ```
